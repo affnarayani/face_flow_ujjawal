@@ -726,7 +726,10 @@
         "posted": true
     },
     {
-        "topic": "Real estate consumer complaints outside the housing regulator's reach"
+        "topic": "Real estate consumer complaints outside the housing regulator's reach",
+        "content_generated": true,
+        "image_generated": false,
+        "posted": false
     },
     {
         "topic": "Society formation disputes - the builder's legal obligations"
