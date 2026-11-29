@@ -720,7 +720,10 @@
         "posted": true
     },
     {
-        "topic": "E-commerce consumer complaints under the newer consumer law"
+        "topic": "E-commerce consumer complaints under the newer consumer law",
+        "content_generated": true,
+        "image_generated": false,
+        "posted": false
     },
     {
         "topic": "Real estate consumer complaints outside the housing regulator's reach"
