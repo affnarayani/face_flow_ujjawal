@@ -738,7 +738,10 @@
         "posted": true
     },
     {
-        "topic": "Comparing India's data law with global standards"
+        "topic": "Comparing India's data law with global standards",
+        "content_generated": true,
+        "image_generated": false,
+        "posted": false
     },
     {
         "topic": "Victim compensation scheme - an underused remedy in criminal cases"
