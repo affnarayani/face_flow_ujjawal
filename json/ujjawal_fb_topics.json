@@ -750,7 +750,10 @@
         "posted": true
     },
     {
-        "topic": "Cyber forensics in court - how reliable is it really"
+        "topic": "Cyber forensics in court - how reliable is it really",
+        "content_generated": true,
+        "image_generated": false,
+        "posted": false
     },
     {
         "topic": "Protection order - how fast can a woman actually get one"

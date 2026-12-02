@@ -1,14 +1,14 @@
 {
-    "title": "Victim compensation scheme - an underused remedy in criminal cases",
-    "p1": "What if a victim of crime could receive financial assistance even when the accused is never convicted?\n\nSurprisingly, many people are unaware that criminal law provides a separate remedy specifically designed to support victims.",
-    "p2": "A common misconception is that compensation is possible only after a criminal court convicts the accused and orders payment.\n\nThat's not necessarily true. Under India's victim compensation framework, eligible victims or their dependants may receive compensation through a State or District Legal Services Authority, even in certain cases where the offender is not identified or the trial does not result in a conviction.",
-    "p3": "The scheme is meant to help victims deal with the financial consequences of crime, including medical treatment, rehabilitation and recovery.\n\nUnder Section 396 of the Bharatiya Nagarik Suraksha Sanhita, 2023, State Governments must prepare victim compensation schemes. Courts can recommend compensation, and victims or their dependants can also approach the Legal Services Authorities.\n\nThe practical takeaway? Victims should not assume that the failure of a criminal prosecution automatically ends their opportunity to seek compensation. Eligibility and the amount depend on the applicable state scheme and circumstances.",
-    "conclusion": "If a victim can seek compensation independently of a successful criminal prosecution, why do you think this remedy remains underused? Is it lack of awareness, complicated procedures, or something else?",
+    "title": "Cyber forensics in court - how reliable is it really",
+    "p1": "A screenshot can look convincing. A WhatsApp message can appear undeniable. Even deleted files can sometimes be recovered.\n\nBut can digital evidence actually prove what happened in court?\n\nThe surprising answer: Not always.",
+    "p2": "Many people assume that if evidence comes from a phone, laptop, or computer, it must be accurate.\n\nThat's a dangerous misconception.\n\nCyber forensics can recover deleted data, examine digital footprints, trace communications, and identify changes made to files. But recovering information doesn't automatically prove who created it, who accessed it, or whether it was altered.",
+    "p3": "Here's what makes digital evidence credible: its authenticity, integrity, and proper handling.\n\nInvestigators must document how evidence was collected, preserve the original data, and maintain a clear record of everyone who handled it. This is known as the chain of custody.\n\nOne overlooked detail? Even a genuine screenshot may be misleading if the surrounding conversation or original device data cannot be verified.\n\nThe practical takeaway: Digital evidence is powerful, but its reliability depends on how it was collected, preserved, examined, and presented. Courts must evaluate the supporting evidence, not simply trust what appears on a screen.",
+    "conclusion": "If a screenshot looks genuine but its original source cannot be verified, should a court rely on it as evidence? What do you think?",
     "keywords": [
-        "VictimCompensation",
-        "CriminalJustice",
-        "LegalAwareness",
-        "VictimRights",
-        "IndianLaw"
+        "CyberForensics",
+        "DigitalEvidence",
+        "CyberLaw",
+        "DigitalInvestigation",
+        "CriminalJustice"
     ]
 }
