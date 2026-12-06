@@ -1,14 +1,14 @@
 {
-    "title": "Challenging a charge memo - grounds for quashing departmental proceedings",
-    "p1": "Can a government employee challenge a charge memo before the departmental inquiry even begins?\n\nYes. And the law recognizes something many employees don't know: a charge memo is not automatically beyond judicial review simply because the disciplinary authority has issued it.",
-    "p2": "A common misconception is that an employee must participate in the inquiry first and challenge the proceedings only after a final punishment is imposed.\n\nThat's not always true. Courts can interfere at the initial stage when the charge memo suffers from serious legal defects, rather than merely because the employee disputes the allegations.",
-    "p3": "Some recognized grounds for challenging departmental proceedings include:\n\n• The authority issuing the charge memo lacks jurisdiction.\n• The charges are vague, unclear, or fail to disclose specific misconduct.\n• The allegations, even if accepted as true, do not constitute misconduct.\n• The proceedings are initiated with mala fide intentions or for an improper purpose.\n• The action is barred by applicable rules or violates mandatory procedural requirements.\n\nHere's a practical insight: courts generally avoid interfering with ongoing inquiries, but they may step in when the proceedings are fundamentally unlawful. Simply claiming innocence or disputing evidence is usually not enough.\n\nBefore challenging a charge memo, examine the applicable service rules, the authority's powers, and the actual allegations.",
-    "conclusion": "Do you believe employees should be allowed to challenge a legally defective charge memo immediately, rather than wait until the entire departmental inquiry is completed? Share your perspective.",
+    "title": "Significant data fiduciary classification - who actually gets covered",
+    "p1": "Does collecting millions of users' personal data automatically make a company a Significant Data Fiduciary?\n\nNot necessarily. And that's where India's DPDP Act gets interesting.",
+    "p2": "A common misconception is that only large technology companies or social media platforms can fall into this category.\n\nUnder Section 10 of the Digital Personal Data Protection Act, 2023, the Central Government can classify a Data Fiduciary, or an entire class of Data Fiduciaries, as a Significant Data Fiduciary (SDF).\n\nThe decision is not based on company size or revenue alone. Authorities consider factors such as the volume and sensitivity of personal data processed, risks to individual rights, electoral democracy, national security and public order.\n\nHere's the surprising part: even an organisation that isn't a household name could potentially attract this classification if its data-processing activities create significant risks.",
+    "p3": "What changes after classification?\n\nAn SDF faces additional responsibilities, including appointing a Data Protection Officer based in India, engaging an independent data auditor, and conducting periodic Data Protection Impact Assessments and audits.\n\nThe practical takeaway for founders and businesses: don't assume that being a startup or mid-sized company automatically keeps you outside the SDF framework. Monitor government notifications and assess the nature and risks of your data processing.\n\nClassification is a regulatory decision, not simply a company-size calculation.",
+    "conclusion": "Should SDF classification depend more on the volume of personal data collected or the potential harm that its misuse could cause? What do you think?",
     "keywords": [
-        "DepartmentalProceedings",
-        "ChargeMemo",
-        "ServiceLaw",
-        "EmployeeRights",
-        "LegalAwareness"
+        "DPDPAct2023",
+        "SignificantDataFiduciary",
+        "DataProtection",
+        "DigitalPrivacy",
+        "DataGovernance"
     ]
 }
