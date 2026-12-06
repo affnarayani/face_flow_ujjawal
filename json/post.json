@@ -1,14 +1,14 @@
 {
-    "title": "Significant data fiduciary classification - who actually gets covered",
-    "p1": "Does collecting millions of users' personal data automatically make a company a Significant Data Fiduciary?\n\nNot necessarily. And that's where India's DPDP Act gets interesting.",
-    "p2": "A common misconception is that only large technology companies or social media platforms can fall into this category.\n\nUnder Section 10 of the Digital Personal Data Protection Act, 2023, the Central Government can classify a Data Fiduciary, or an entire class of Data Fiduciaries, as a Significant Data Fiduciary (SDF).\n\nThe decision is not based on company size or revenue alone. Authorities consider factors such as the volume and sensitivity of personal data processed, risks to individual rights, electoral democracy, national security and public order.\n\nHere's the surprising part: even an organisation that isn't a household name could potentially attract this classification if its data-processing activities create significant risks.",
-    "p3": "What changes after classification?\n\nAn SDF faces additional responsibilities, including appointing a Data Protection Officer based in India, engaging an independent data auditor, and conducting periodic Data Protection Impact Assessments and audits.\n\nThe practical takeaway for founders and businesses: don't assume that being a startup or mid-sized company automatically keeps you outside the SDF framework. Monitor government notifications and assess the nature and risks of your data processing.\n\nClassification is a regulatory decision, not simply a company-size calculation.",
-    "conclusion": "Should SDF classification depend more on the volume of personal data collected or the potential harm that its misuse could cause? What do you think?",
+    "title": "Anticipatory bail - factors courts actually weigh before granting it",
+    "p1": "Can someone get bail before being arrested? Surprisingly, yes. And the court's decision involves much more than simply deciding whether someone is innocent or guilty.\n\nThis is called anticipatory bail. But what actually convinces a court to grant it?",
+    "p2": "A common misconception is that having a good reputation, professional status, or no previous criminal record automatically guarantees protection. It doesn't.\n\nUnder Section 482 of the Bharatiya Nagarik Suraksha Sanhita (BNSS), courts consider several factors, including the seriousness of the accusation, the applicant's criminal history, the possibility of fleeing justice, and whether the accusation appears motivated by an attempt to harm or embarrass the person.",
+    "p3": "Here's an insight many people overlook: the court also examines whether custodial interrogation is genuinely necessary.\n\nIf investigators can obtain relevant information through cooperation, documents, or questioning without arrest, that may support the application.\n\nCourts also consider whether the applicant might threaten witnesses, destroy evidence, or interfere with the investigation.\n\nThe practical takeaway? Anticipatory bail is not automatic protection against arrest. It is a judicial decision based on the circumstances of each case, the available material, and the need to protect both individual liberty and a fair investigation.",
+    "conclusion": "What should carry greater weight when deciding anticipatory bail: protecting personal liberty or ensuring an unrestricted investigation? Where should courts draw the line?",
     "keywords": [
-        "DPDPAct2023",
-        "SignificantDataFiduciary",
-        "DataProtection",
-        "DigitalPrivacy",
-        "DataGovernance"
+        "AnticipatoryBail",
+        "CriminalLaw",
+        "LegalAwareness",
+        "FundamentalRights",
+        "IndianJudiciary"
     ]
 }
