@@ -786,7 +786,10 @@
         "posted": true
     },
     {
-        "topic": "Pay fixation anomalies - the legal remedies available"
+        "topic": "Pay fixation anomalies - the legal remedies available",
+        "content_generated": true,
+        "image_generated": false,
+        "posted": false
     },
     {
         "topic": "Robotics and product liability - an emerging practice area"
