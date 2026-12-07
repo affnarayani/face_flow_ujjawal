@@ -1,14 +1,14 @@
 {
-    "title": "Pay fixation anomalies - the legal remedies available",
-    "p1": "Two employees join the same post, have similar experience, but one earns more than the other. Can this difference be challenged?\n\nAbsolutely. And the reason may be more than just an administrative mistake.",
-    "p2": "A common misconception is that once your salary is fixed by the department, you must accept it. That's not always true.\n\nPay fixation anomalies can arise due to incorrect pay calculations, improper application of pay commission rules, overlooked increments, or a senior employee receiving less pay than a junior colleague in comparable circumstances.",
-    "p3": "Here's something many employees don't know: In certain situations, a senior employee may claim stepping up of pay to match a junior's higher salary, provided the applicable service rules and prescribed conditions are satisfied.\n\nThe practical remedy is to first obtain your pay-fixation statement, service records, increment details and relevant pay orders. Submit a written representation to the competent authority with supporting documents.\n\nIf the grievance remains unresolved, you may approach the appropriate service tribunal or court, depending on your employment category and applicable law.\n\nDon't rely on verbal assurances. Keep everything documented and act within applicable limitation periods.",
-    "conclusion": "Have you ever discovered that a junior colleague was drawing a higher salary than you despite being in the same cadre? Was the pay anomaly corrected, or did you have to pursue a legal remedy?",
+    "title": "Robotics and product liability - an emerging practice area",
+    "p1": "What happens when a robot makes a mistake and someone gets hurt?\n\nThe answer may be more complicated than you think.\n\nAs robots move from factory floors into hospitals, warehouses, offices, and even homes, a new legal challenge is emerging: who is responsible when an intelligent machine causes harm?",
+    "p2": "A common misconception is that the manufacturer is always liable when a robot malfunctions.\n\nBut responsibility can extend much further.\n\nConsider a warehouse robot that injures a worker. Was the machine poorly designed? Did a software update introduce a defect? Was the robot incorrectly installed, or did the company fail to provide adequate safety training?\n\nEach possibility can point to a different responsible party.",
+    "p3": "This is where robotics product liability becomes particularly interesting.\n\nTraditional product liability focuses on defective products. Robotics adds another layer: software, sensors, artificial intelligence, and decisions made by machines after they leave the manufacturer's control.\n\nOne overlooked issue is that a robot can become unsafe because of a software update, even when its original hardware was perfectly functional.\n\nFor manufacturers and robotics startups, the practical takeaway is clear: document design decisions, test software updates, maintain safety records, and establish clear responsibility throughout the product's lifecycle.\n\nFor legal professionals, this creates opportunities at the intersection of technology, product safety, and liability.",
+    "conclusion": "If an autonomous robot causes an injury because of a software-related decision, who should bear responsibility: the manufacturer, the software developer, the operator, or the company using it? I'd be interested to hear your perspective.",
     "keywords": [
-        "PayFixation",
-        "ServiceLaw",
-        "SalaryAnomaly",
-        "GovernmentEmployees",
-        "EmployeeRights"
+        "RoboticsLaw",
+        "ProductLiability",
+        "ArtificialIntelligence",
+        "LegalInnovation",
+        "EmergingLegalPractice"
     ]
 }
