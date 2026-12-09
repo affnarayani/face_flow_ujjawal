@@ -798,7 +798,10 @@
         "posted": true
     },
     {
-        "topic": "AI and employment law - can an algorithm legally terminate someone"
+        "topic": "AI and employment law - can an algorithm legally terminate someone",
+        "content_generated": true,
+        "image_generated": false,
+        "posted": false
     },
     {
         "topic": "Irretrievable breakdown of marriage - why it's still not a statutory ground"
