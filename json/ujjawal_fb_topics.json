@@ -816,7 +816,10 @@
         "posted": true
     },
     {
-        "topic": "Fundamental rights vs reasonable restrictions - the eternal balancing test"
+        "topic": "Fundamental rights vs reasonable restrictions - the eternal balancing test",
+        "content_generated": true,
+        "image_generated": false,
+        "posted": false
     },
     {
         "topic": "Medical negligence as a consumer dispute - filing it effectively"
