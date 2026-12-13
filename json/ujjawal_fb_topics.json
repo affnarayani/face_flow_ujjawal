@@ -822,7 +822,10 @@
         "posted": true
     },
     {
-        "topic": "Medical negligence as a consumer dispute - filing it effectively"
+        "topic": "Medical negligence as a consumer dispute - filing it effectively",
+        "content_generated": true,
+        "image_generated": false,
+        "posted": false
     },
     {
         "topic": "Forensic lab report delays - impact on NDPS trials"
