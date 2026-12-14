@@ -828,7 +828,10 @@
         "posted": true
     },
     {
-        "topic": "Forensic lab report delays - impact on NDPS trials"
+        "topic": "Forensic lab report delays - impact on NDPS trials",
+        "content_generated": true,
+        "image_generated": false,
+        "posted": false
     },
     {
         "topic": "Denial of maternity benefits - the legal remedies for women employees"
