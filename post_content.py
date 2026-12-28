@@ -180,7 +180,7 @@ def run():
         page = context.new_page()
 
         print("[STEP] Opening Facebook Profile/Page...", flush=True)
-        page.goto(FACEBOOK_PROFILE_URL)
+        page.goto(FACEBOOK_PROFILE_URL, timeout=60000)
         time.sleep(random.randint(4, 8))
 
         try:
