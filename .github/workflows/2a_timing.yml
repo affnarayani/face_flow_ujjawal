@@ -37,10 +37,11 @@ jobs:
       - name: Commit and push changes
         shell: bash
         env:
-          PAT_TOKEN: ${{ secrets.PAT_TOKEN_ALL }}
+          PAT_TOKEN: ${{ secrets.PAT_TOKEN }}
         run: |
           set -e
 
+          git remote set-url origin https://x-access-token:${PAT_TOKEN}@github.com/${{ github.repository }}.git
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
