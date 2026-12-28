@@ -4,27 +4,23 @@ import json
 import time
 import random
 from pathlib import Path
+from urllib.parse import urlencode
+import urllib.request
+import urllib.error
 
 from dotenv import load_dotenv
-
-from playwright.sync_api import sync_playwright
-from playwright_stealth import Stealth
+from google import genai
 
 from common.config_loader import get
-from common.crypto import load_cookies, get_env_decrypt_key
-from common.locator_loader import resolve_locator, apply_auto_correct
-from common.screenshot import capture_error_screenshot, upload_to_onlyfiles
 
-# =========================
-# ENV
-# =========================
 load_dotenv()
 
-get_env_decrypt_key()
+GEMINI_MODEL = "gemini-3.5-flash-lite"
+MAX_PROMPT_CHARS = 1800
+TARGET_PROMPT_CHARS = 1500
+CHAR_BUFFER = 300
+MAX_POLICY_RETRIES = 5
 
-# =========================
-# CONFIG (from json/config.json)
-# =========================
 HEADLESS = get("headless", True)
 USER_AGENT = get("user_agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36")
 MIN_RANDOM_WAIT = get("min_random_wait", 15)
@@ -33,28 +29,103 @@ MIN_RANDOM_WAIT_LONG = get("min_random_wait_long", 30)
 MAX_RANDOM_WAIT_LONG = get("max_random_wait_long", 60)
 MIN_RANDOM_WAIT_SHORT = get("min_random_wait_short", 3)
 MAX_RANDOM_WAIT_SHORT = get("max_random_wait_short", 5)
-CHATGPT_URL = get("chatgpt_url", "https://chatgpt.com/")
-MAX_RETRIES = get("max_retries", 10)
 
-COOKIES_DIR = Path("chatgpt_cookies")
 IMAGE_DIR = Path("image")
 IMAGE_DIR.mkdir(exist_ok=True)
 
-PLATFORM = "chatgpt"
 
-
-# =========================
-# RANDOM WAIT
-# =========================
 def custom_random_wait(min_sec, max_sec):
     seconds = random.uniform(min_sec, max_sec)
     print(f"[WAIT] Sleeping for {seconds:.2f} seconds...", flush=True)
     time.sleep(seconds)
 
 
-# =========================
-# VALIDATION & STATUS UPDATERS
-# =========================
+def count_chars(text: str) -> int:
+    return len(text)
+
+
+def enforce_char_limit(gemini_client, prompt: str) -> str:
+    while count_chars(prompt) > MAX_PROMPT_CHARS:
+        rewrite_prompt = (
+            f"The following prompt exceeds {MAX_PROMPT_CHARS} characters "
+            f"(current: {count_chars(prompt)}). Rewrite it to be under "
+            f"{MAX_PROMPT_CHARS} characters, targeting approximately "
+            f"{TARGET_PROMPT_CHARS} characters. Keep the same meaning and intent. "
+            f"Return ONLY the rewritten prompt, no explanation, no markdown.\n\n"
+            f"Prompt: {prompt}"
+        )
+        try:
+            response = gemini_client.models.generate_content(
+                model=GEMINI_MODEL,
+                contents=[rewrite_prompt],
+            )
+            new_prompt = (response.text or "").strip().strip("`").strip()
+            if new_prompt and count_chars(new_prompt) <= MAX_PROMPT_CHARS:
+                prompt = new_prompt
+                print(f"[OK] Prompt rewritten to {count_chars(prompt)} chars (under {MAX_PROMPT_CHARS} limit)", flush=True)
+            else:
+                print(f"[WARNING] Rewrite still {count_chars(new_prompt)} chars, retrying...", flush=True)
+                prompt = new_prompt if new_prompt else prompt[:MAX_PROMPT_CHARS]
+        except Exception as e:
+            print(f"[ERROR] Char limit rewrite failed: {e}", flush=True)
+            prompt = prompt[:MAX_PROMPT_CHARS]
+    return prompt
+
+
+def rewrite_for_policy(gemini_client, prompt: str, failed_prompts: list) -> str:
+    failed_ref = ""
+    if failed_prompts:
+        failed_ref = "\n\nPreviously failed prompts (do not reuse these patterns):\n"
+        for i, fp in enumerate(failed_prompts, 1):
+            failed_ref += f"{i}. {fp}\n"
+
+    rewrite_prompt = (
+        f"The following image generation prompt was rejected by Bing Image Generation "
+        f"for content policy violation. Rewrite it to be policy-compliant for Bing Image Generation. "
+        f"Keep the core intent and subject matter but remove any policy-violating content.{failed_ref}\n\n"
+        f"Original prompt: {prompt}\n\n"
+        f"Return ONLY the rewritten prompt, no explanation, no markdown."
+    )
+    try:
+        response = gemini_client.models.generate_content(
+            model=GEMINI_MODEL,
+            contents=[rewrite_prompt],
+        )
+        new_prompt = (response.text or "").strip().strip("`").strip()
+        if new_prompt:
+            print(f"[OK] Policy rewrite complete: {count_chars(new_prompt)} chars", flush=True)
+            return new_prompt
+    except Exception as e:
+        print(f"[ERROR] Policy rewrite failed: {e}", flush=True)
+    return prompt
+
+
+def call_bing_api(prompt: str, api_key: str):
+    params = {"prompt": prompt, "aspect": "square", "x_api_key": api_key}
+    url = "https://bing-works.onrender.com/generate?" + urlencode(params)
+    req = urllib.request.Request(url)
+    try:
+        with urllib.request.urlopen(req, timeout=180) as resp:
+            body = resp.read().decode("utf-8")
+            return resp.status, body
+    except urllib.error.HTTPError as e:
+        body = e.read().decode("utf-8", errors="replace")
+        return e.code, body
+    except urllib.error.URLError as e:
+        return 0, f"URL error: {e}"
+
+
+def download_image(url: str, dest_path: Path):
+    try:
+        with urllib.request.urlopen(url, timeout=60) as resp:
+            data = resp.read()
+        dest_path.write_bytes(data)
+        return True
+    except Exception as e:
+        print(f"[WARNING] Failed to download {url}: {e}", flush=True)
+        return False
+
+
 def can_run_image_script():
     print("[STEP] Checking status in json/ujjawal_fb_topics.json...", flush=True)
     topics_file = Path("json/ujjawal_fb_topics.json")
@@ -112,28 +183,26 @@ def update_image_status_in_json(topic_text: str):
     print("[OK] Image status successfully updated (image_generated=True) in json/ujjawal_fb_topics.json", flush=True)
 
 
-# =========================
-# MAIN
-# =========================
 def run():
     print("[START] Script started", flush=True)
-
-    apply_auto_correct()
 
     can_run, topic = can_run_image_script()
     if not can_run:
         print("[INFO] Pre-conditions not met. Exiting script gracefully...", flush=True)
         sys.exit(0)
 
-    encrypted_files = list(COOKIES_DIR.glob("*.encrypted"))
-    if not encrypted_files:
-        raise RuntimeError("❌ No .encrypted cookie files found in 'chatgpt_cookies/' folder")
+    api_key = os.getenv("API_KEY")
+    if not api_key:
+        print("[ERROR] API_KEY not found in environment", flush=True)
+        sys.exit(1)
 
-    CHATGPT_COOKIES_FILE = random.choice(encrypted_files)
-    print(f"[OK] Randomly selected cookie file: {CHATGPT_COOKIES_FILE.name}", flush=True)
+    gemini_api_key = os.getenv("GEMINI_API_KEY")
+    if not gemini_api_key:
+        print("[ERROR] GEMINI_API_KEY not found in environment", flush=True)
+        sys.exit(1)
 
-    cookies = load_cookies(Path(CHATGPT_COOKIES_FILE))
-    print(f"[OK] Total cookies loaded: {len(cookies)}", flush=True)
+    from google import genai
+    gemini_client = genai.Client(api_key=gemini_api_key)
 
     post_file = Path("json/post.json")
     print("[STEP] Loading post JSON...", flush=True)
@@ -150,138 +219,78 @@ def run():
     post_keywords = post_data.get("keywords", [])
     print(f"[OK] Post Keywords extracted: {post_keywords}", flush=True)
 
-    stealth = Stealth()
-    pw_cm = stealth.use_sync(sync_playwright())
-    pw = pw_cm.__enter__()
+    base_prompt = (
+        f"Create image for a Facebook post with title: '{post_title}'. Image must be in ratio 1:1. "
+        f"This will be a hero image for this Facebook post. Image must be engaging. "
+        f"The core idea of the image must revolve around these keywords: {', '.join(post_keywords)}."
+    )
 
-    browser = None
-    try:
-        browser = pw.chromium.launch(
-            headless=HEADLESS,
-            args=[
-                "--start-maximized",
-                "--disable-blink-features=AutomationControlled"
-            ]
-        )
+    print(f"[STEP] Initial prompt: {base_prompt} ({count_chars(base_prompt)} chars)", flush=True)
 
-        context = browser.new_context(
-            no_viewport=True,
-            user_agent=USER_AGENT
-        )
+    base_prompt = enforce_char_limit(gemini_client, base_prompt)
+    print(f"[STEP] Final prompt after char limit check: {base_prompt} ({count_chars(base_prompt)} chars)", flush=True)
 
-        context.grant_permissions(["clipboard-read", "clipboard-write"])
-        print("[STEP] Adding cookies to browser context...", flush=True)
-        context.add_cookies(cookies)
+    failed_prompts = []
+    image_urls = []
 
-        page = context.new_page()
-        print("[OK] Cookies added successfully", flush=True)
+    for attempt in range(1, MAX_POLICY_RETRIES + 1):
+        print(f"[STEP] Calling Bing Image API (Attempt {attempt}/{MAX_POLICY_RETRIES})...", flush=True)
+        status, body = call_bing_api(base_prompt, api_key)
+        print(f"[API] Status: {status}", flush=True)
+        print(f"[API] Body: {body[:500]}", flush=True)
 
-        prompt = ("""
-        Create image for a Facebook post with title: "{post_title}". Image must in the ratio 1:1. This will be a hero image to this Facebook post. Image must be engaging. The core idea of the image must revolve around these keywords: {post_keywords}. Output only the final image directly.
-        """)
-
-        print("[STEP] Opening ChatGPT Main URL...", flush=True)
-        page.goto(CHATGPT_URL, wait_until="load")
-        print("[OK] URL opened", flush=True)
-
-        print("[STEP] Performing initial random wait (30-60 seconds)...", flush=True)
-        custom_random_wait(MIN_RANDOM_WAIT_LONG, MAX_RANDOM_WAIT_LONG)
-
-        print("[STEP] Locating chat textbox...", flush=True)
-        chat_box = resolve_locator(page, PLATFORM, "chatgpt_textbox", "Locating chat textbox")
-
-        if chat_box.count() > 0:
-            chat_box.first.click()
-            print("[OK] Textbox located and clicked successfully.", flush=True)
-        else:
-            raise RuntimeError("❌ Textbox locator could not be loaded (All strategies failed).")
-
-        formatted_base = prompt.format(post_title=post_title, post_keywords=post_keywords)
-        clean_base_prompt = " ".join(formatted_base.split())
-        prompt_text = clean_base_prompt
-        print(f"[STEP] Filling prompt: '{prompt_text}'", flush=True)
-        chat_box.first.fill(prompt_text)
-        custom_random_wait(MIN_RANDOM_WAIT_SHORT, MAX_RANDOM_WAIT_SHORT)
-
-        page.keyboard.press("Enter")
-        print("[OK] Prompt sent successfully", flush=True)
-
-        # Wait for share button to appear (image generated + detected)
-        share_button = None
-        found_share = False
-
-        for attempt in range(1, MAX_RETRIES + 1):
-            print(f"[STEP] Waiting for image generation... Attempt {attempt}/{MAX_RETRIES}", flush=True)
-            custom_random_wait(MIN_RANDOM_WAIT_LONG, MAX_RANDOM_WAIT_LONG)
-
+        if status == 200:
             try:
-                locator = resolve_locator(page, PLATFORM, "chatgpt_share_image_button", "Share this image button")
-                if locator.is_visible():
-                    share_button = locator
-                    found_share = True
-                    print("✅ 'Share this image' button located successfully!", flush=True)
+                data = json.loads(body)
+                if data.get("status") == "ok":
+                    images = data.get("images", [])
+                    image_urls = [img.get("url") for img in images if img.get("url")]
+                    print(f"[OK] Got {len(image_urls)} image URLs from Bing", flush=True)
                     break
-            except Exception as loc_err:
-                print(f"[INFO] Share locator exception: {loc_err}", flush=True)
-
-        if not found_share or not share_button:
-            print("❌ Error: 'Share this image' button not found after retries. Exiting program.", flush=True)
-            if 'page' in locals() and page:
-                try:
-                    screenshot_path = capture_error_screenshot(page)
-                    if screenshot_path:
-                        upload_to_onlyfiles(screenshot_path)
-                except Exception as screenshot_err:
-                    print(f"[WARNING] Could not capture or upload screenshot: {screenshot_err}", flush=True)
+                else:
+                    print(f"[WARNING] API returned non-ok status: {data}", flush=True)
+            except json.JSONDecodeError as je:
+                print(f"[ERROR] Failed to parse API response: {je}", flush=True)
+        elif status == 400:
+            try:
+                error_data = json.loads(body)
+                detail = error_data.get("detail", "")
+                if "content policy" in detail.lower() or "policy" in detail.lower():
+                    print(f"[WARNING] Policy rejected. Rewriting prompt...", flush=True)
+                    failed_prompts.append(base_prompt)
+                    base_prompt = rewrite_for_policy(gemini_client, base_prompt, failed_prompts)
+                    base_prompt = enforce_char_limit(gemini_client, base_prompt)
+                    print(f"[STEP] Retrying with rewritten prompt ({count_chars(base_prompt)} chars)", flush=True)
+                    continue
+            except json.JSONDecodeError:
+                pass
+            print(f"[ERROR] API error (status 400) that is not policy-related. Exiting.", flush=True)
+            sys.exit(1)
+        else:
+            print(f"[ERROR] API error (status {status}): {body}", flush=True)
             sys.exit(1)
 
-        print("[STEP] Clicking 'Share this image' button...", flush=True)
-        share_button.click()
-        custom_random_wait(MIN_RANDOM_WAIT_SHORT, MAX_RANDOM_WAIT_SHORT)
-
-        print("[STEP] Clicking 'Download' button...", flush=True)
-        download_btn = resolve_locator(page, PLATFORM, "chatgpt_download_button", "Download button")
-
-        with page.expect_download(timeout=60000) as download_info:
-            download_btn.click()
-
-        download = download_info.value
-        local_filename = IMAGE_DIR / "image.png"
-        download.save_as(local_filename)
-        print(f"✅ Image downloaded successfully: {local_filename}", flush=True)
-
-        update_image_status_in_json(topic)
-
-        print("[STEP] Performing final random wait before exit (30-60 seconds)...", flush=True)
-        custom_random_wait(MIN_RANDOM_WAIT_LONG, MAX_RANDOM_WAIT_LONG)
-        print("[DONE] Image download successfully processed.", flush=True)
-
-    except SystemExit:
-        raise
-    except Exception as e:
-        print("[ERROR]", e, flush=True)
-        if 'page' in locals() and page:
-            try:
-                screenshot_path = capture_error_screenshot(page)
-                if screenshot_path:
-                    upload_to_onlyfiles(screenshot_path)
-            except Exception as screenshot_err:
-                print(f"[WARNING] Could not capture or upload screenshot: {screenshot_err}", flush=True)
+    if not image_urls:
+        print("[ERROR] No images generated after all retries. Exiting.", flush=True)
         sys.exit(1)
 
-    finally:
-        if browser:
-            try:
-                browser.close()
-            except:
-                pass
+    local_filename = IMAGE_DIR / "image.png"
+    downloaded = False
+    for url in image_urls:
+        print(f"[STEP] Downloading image: {url}", flush=True)
+        if download_image(url, local_filename):
+            downloaded = True
+            print(f"✅ Image downloaded successfully: {local_filename}", flush=True)
+            break
 
-        try:
-            pw_cm.__exit__(None, None, None)
-        except:
-            pass
+    if not downloaded:
+        print("[ERROR] Failed to download any image. Exiting.", flush=True)
+        sys.exit(1)
 
-        print("[DONE] Script finished", flush=True)
+    update_image_status_in_json(topic)
+
+    custom_random_wait(MIN_RANDOM_WAIT_LONG, MAX_RANDOM_WAIT_LONG)
+    print("[DONE] Image download successfully processed.", flush=True)
 
 
 if __name__ == "__main__":

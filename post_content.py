@@ -15,7 +15,7 @@ from playwright_stealth import Stealth
 
 from common.config_loader import get
 from common.crypto import load_cookies, get_env_decrypt_key
-from common.locator_loader import resolve_locator, apply_auto_correct, get_locator_expressions, eval_locator
+from common.locator_loader import resolve_locator, get_locator_expressions, eval_locator
 from common.screenshot import capture_error_screenshot, upload_to_onlyfiles
 
 # =========================
@@ -144,8 +144,6 @@ def build_post_text() -> str:
 # =========================
 def run():
     print("[START] Facebook Bot started", flush=True)
-
-    apply_auto_correct()
 
     can_run, active_topic = can_run_fb_script()
     if not can_run:

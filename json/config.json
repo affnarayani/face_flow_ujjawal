@@ -12,9 +12,7 @@
   "max_random_wait_short": 5,
   "onlyfiles_upload_url": "https://api.onlyfiles.com/v1/upload",
   "onlyfiles_expire": 172800,
-  "chatgpt_url": "https://chatgpt.com/",
   "facebook_profile_url": "https://www.facebook.com/AdvocateUjjawalPatna/",
   "max_retries": 10,
-  "auto_correct_locator": true,
-  "gemini_model": "gemini-3.5-flash-lite"
+  "auto_correct_locator": false
 }
