@@ -80,7 +80,7 @@ jobs:
     - name: Run bot
       env:
         DECRYPT_KEY: ${{ secrets.DECRYPT_KEY }}
-        PAT_TOKEN: ${{ secrets.PAT_TOKEN }}
+        PAT_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       run: python post_content.py
 
@@ -94,13 +94,13 @@ jobs:
 
     - name: Debug PAT Token
       env:
-        PAT_TOKEN: ${{ secrets.PAT_TOKEN }}
+        PAT_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       run: |
         if [ -z "${PAT_TOKEN}" ]; then echo "PAT_TOKEN IS EMPTY"; else echo "PAT_TOKEN IS SET (length: ${#PAT_TOKEN})"; fi
 
     - name: Commit & Push updates
       env:
-        PAT_TOKEN: ${{ secrets.PAT_TOKEN }}
+        PAT_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       run: |
         git remote set-url origin https://x-access-token:${PAT_TOKEN}@github.com/${{ github.repository }}.git
         git config --global user.name "github-actions[bot]"

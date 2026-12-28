@@ -92,13 +92,13 @@ jobs:
 
     - name: Debug PAT Token
       env:
-        PAT_TOKEN: ${{ secrets.PAT_TOKEN }}
+        PAT_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       run: |
         if [ -z "${PAT_TOKEN}" ]; then echo "PAT_TOKEN IS EMPTY"; else echo "PAT_TOKEN IS SET (length: ${#PAT_TOKEN})"; fi
 
     - name: Commit and Push Generated Image & Updated JSON
       env:
-        PAT_TOKEN: ${{ secrets.PAT_TOKEN }}
+        PAT_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       run: |
         git remote set-url origin https://x-access-token:${PAT_TOKEN}@github.com/${{ github.repository }}.git
 
