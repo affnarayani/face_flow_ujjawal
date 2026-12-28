@@ -92,7 +92,7 @@ jobs:
 
     - name: Commit and Push Generated Image & Updated JSON
       env:
-        PAT_TOKEN: ${{ secrets.PAT_TOKEN }}
+        PAT_TOKEN: ${{ secrets.PAT_TOKEN_ALL }}
       run: |
         git add image/image.png json/ujjawal_fb_topics.json json/config.json locators/
 

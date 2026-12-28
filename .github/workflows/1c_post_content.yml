@@ -80,7 +80,7 @@ jobs:
     - name: Run bot
       env:
         DECRYPT_KEY: ${{ secrets.DECRYPT_KEY }}
-        PAT_TOKEN: ${{ secrets.PAT_TOKEN }}
+        PAT_TOKEN: ${{ secrets.PAT_TOKEN_ALL }}
         GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       run: python post_content.py
 
@@ -94,7 +94,7 @@ jobs:
 
     - name: Commit & Push updates
       env:
-        PAT_TOKEN: ${{ secrets.PAT_TOKEN }}
+        PAT_TOKEN: ${{ secrets.PAT_TOKEN_ALL }}
       run: |
         git config --global user.name "github-actions[bot]"
         git config --global user.email "github-actions[bot]@users.noreply.github.com"
