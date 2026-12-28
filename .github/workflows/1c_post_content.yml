@@ -92,6 +92,12 @@ jobs:
         path: error/error_screenshot.png
         if-no-files-found: ignore
 
+    - name: Debug PAT Token
+      env:
+        PAT_TOKEN: ${{ secrets.PAT_TOKEN }}
+      run: |
+        if [ -z "${PAT_TOKEN}" ]; then echo "PAT_TOKEN IS EMPTY"; else echo "PAT_TOKEN IS SET (length: ${#PAT_TOKEN})"; fi
+
     - name: Commit & Push updates
       env:
         PAT_TOKEN: ${{ secrets.PAT_TOKEN }}
