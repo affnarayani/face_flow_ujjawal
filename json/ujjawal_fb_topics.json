@@ -852,7 +852,10 @@
         "posted": true
     },
     {
-        "topic": "Common litigation grounds for challenging an environmental clearance"
+        "topic": "Common litigation grounds for challenging an environmental clearance",
+        "content_generated": true,
+        "image_generated": false,
+        "posted": false
     },
     {
         "topic": "Specific performance of contract - when courts refuse to grant it"
