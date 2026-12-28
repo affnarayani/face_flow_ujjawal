@@ -21,7 +21,6 @@ jobs:
       uses: actions/checkout@v5
       with:
         fetch-depth: 0
-        token: ${{ secrets.PAT_TOKEN_ALL }}
 
     - name: Set up Python
       uses: actions/setup-python@v6
@@ -80,7 +79,6 @@ jobs:
         DECRYPT_KEY: ${{ secrets.DECRYPT_KEY }}
         GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         API_KEY: ${{ secrets.API_KEY }}
-        PAT_TOKEN: ${{ secrets.PAT_TOKEN_ALL }}
       run: |
         python generate_image.py
 
@@ -94,10 +92,8 @@ jobs:
 
     - name: Commit and Push Generated Image & Updated JSON
       env:
-        PAT_TOKEN: ${{ secrets.PAT_TOKEN_ALL }}
+        PAT_TOKEN_ALL: ${{ secrets.PAT_TOKEN_ALL }}
       run: |
-        git remote set-url origin https://x-access-token:${PAT_TOKEN}@github.com/${{ github.repository }}.git
-
         git add image/image.png json/ujjawal_fb_topics.json json/config.json locators/
 
         if git diff --staged --quiet; then
@@ -105,6 +101,7 @@ jobs:
         else
           echo "[OK] New asset or JSON update detected. Committing and pushing updates..."
           git commit -m "Automated: Update generated feed asset and tracking state [skip ci]"
+          git remote set-url origin https://x-access-token:${PAT_TOKEN_ALL}@github.com/${{ github.repository }}.git
           git pull origin ${GITHUB_REF_NAME} --rebase
           git push origin ${GITHUB_REF_NAME}
         fi

@@ -8,12 +8,24 @@ from urllib.parse import urlencode
 import urllib.request
 import urllib.error
 
-from dotenv import load_dotenv
 from google import genai
 
 from common.config_loader import get
 
-load_dotenv()
+
+def load_env(path=".env"):
+    if not os.path.exists(path):
+        return
+    with open(path, "r", encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, _, value = line.partition("=")
+            os.environ.setdefault(key.strip(), value.strip())
+
+
+load_env()
 
 GEMINI_MODEL = "gemini-3.5-flash-lite"
 MAX_PROMPT_CHARS = 1800
