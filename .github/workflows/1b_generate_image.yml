@@ -65,7 +65,12 @@ jobs:
     - name: Verify outgoing public IP
       run: |
         echo "===== CHECKING OUTGOING PUBLIC IP ====="
-        CURRENT_IP=$(curl -4 -fsS --connect-timeout 15 --max-time 30 https://api.ipify.org)
+        sudo netbird status
+
+        CURRENT_IP=$(curl -4 -fsS --connect-timeout 30 --max-time 60 https://api.ipify.org \
+          || curl -4 -fsS --connect-timeout 30 --max-time 60 https://ifconfig.me \
+          || echo "0.0.0.0")
+
         FIRST_OCTET=$(echo "$CURRENT_IP" | cut -d'.' -f1)
         echo "Detected Public IP (masked): $FIRST_OCTET.xx.xx.xx"
 
