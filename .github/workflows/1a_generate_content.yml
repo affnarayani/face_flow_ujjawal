@@ -91,6 +91,8 @@ jobs:
       env:
         PAT_TOKEN: ${{ secrets.PAT_TOKEN }}
       run: |
+        git remote set-url origin https://x-access-token:${PAT_TOKEN}@github.com/${{ github.repository }}.git
+
         git add json/post.json json/ujjawal_fb_topics.json json/config.json locators/
 
         if git diff --staged --quiet; then
@@ -98,7 +100,6 @@ jobs:
         else
           echo "[OK] State changes detected. Committing and pushing updates..."
           git commit -m "Automated: Update content tracking state [skip ci]"
-          git remote set-url origin https://x-access-token:${PAT_TOKEN}@github.com/${{ github.repository }}.git
           git pull origin ${GITHUB_REF_NAME} --rebase
           git push origin ${GITHUB_REF_NAME}
         fi
