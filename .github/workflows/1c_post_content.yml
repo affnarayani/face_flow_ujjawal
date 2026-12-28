@@ -88,6 +88,8 @@ jobs:
         if-no-files-found: ignore
 
     - name: Commit & Push updates
+      env:
+        PAT_TOKEN: ${{ secrets.PAT_TOKEN }}
       run: |
         git config --global user.name "github-actions[bot]"
         git config --global user.email "github-actions[bot]@users.noreply.github.com"
@@ -95,5 +97,6 @@ jobs:
         git add json/ujjawal_fb_topics.json json/config.json locators/
 
         git diff --cached --quiet || git commit -m "Update posted content [auto]"
+        git remote set-url origin https://x-access-token:${PAT_TOKEN}@github.com/${{ github.repository }}.git
         git pull origin ${GITHUB_REF_NAME} --rebase
         git push origin ${GITHUB_REF_NAME}
