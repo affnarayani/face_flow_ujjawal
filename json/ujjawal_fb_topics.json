@@ -864,7 +864,10 @@
         "posted": true
     },
     {
-        "topic": "Hooch tragedy cases - who actually gets prosecuted"
+        "topic": "Hooch tragedy cases - who actually gets prosecuted",
+        "content_generated": true,
+        "image_generated": false,
+        "posted": false
     },
     {
         "topic": "Winding up petitions - their relevance after the new insolvency regime"
