@@ -13,6 +13,8 @@ env:
 jobs:
   run-image-automation:
     runs-on: ubuntu-latest
+    permissions:
+      actions: write
     if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
 
     steps:
@@ -86,3 +88,11 @@ jobs:
           git pull origin ${GITHUB_REF_NAME} --rebase
           git push origin ${GITHUB_REF_NAME}
         fi
+
+    - name: Trigger 1C Post Content Workflow
+      if: success()
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        gh api repos/${{ github.repository }}/actions/workflows/1c_post_content.yml/dispatches \
+          -f ref=${{ github.ref_name }}
