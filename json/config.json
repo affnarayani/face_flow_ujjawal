@@ -12,7 +12,7 @@
   "max_random_wait_short": 5,
   "onlyfiles_upload_url": "https://api.onlyfiles.com/v1/upload",
   "onlyfiles_expire": 172800,
-  "facebook_profile_url": "https://www.facebook.com/AdvocateUjjawalPatna/",
+  "facebook_profile_url": "https://www.facebook.com/AdvocateUjjawalKumar/",
   "max_retries": 10,
   "auto_correct_locator": false
 }

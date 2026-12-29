@@ -30,7 +30,7 @@ get_env_decrypt_key()
 # =========================
 HEADLESS = get("headless", True)
 USER_AGENT = get("user_agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36")
-FACEBOOK_PROFILE_URL = get("facebook_profile_url", "https://www.facebook.com/AdvocateUjjawalPatna/")
+FACEBOOK_PROFILE_URL = get("facebook_profile_url", "https://www.facebook.com/AdvocateUjjawalKumar/")
 
 FACEBOOK_COOKIES_FILE = Path("fb_cookies/fb_cookies.json.encrypted")
 TOPICS_FILE = Path("json/ujjawal_fb_topics.json")
